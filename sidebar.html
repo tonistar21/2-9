@@ -1,0 +1,71 @@
+<template x-if="accessToken">
+<div class="sidebar w-72 h-full flex flex-col p-4 bg-gradient-to-b from-indigo-700 via-purple-700 to-indigo-800 text-white shadow-2xl">
+
+<h2 class="text-xl font-bold mb-4">Rooms</h2>
+
+<div class="room-list room-list-scroll space-y-1 px-1">
+<template x-for="room in rooms" :key="room.roomId">
+<li
+class="flex items-center justify-between rounded-lg px-3 py-2 text-sm cursor-pointer hover:bg-white/10 transition"
+:class="{ 'bg-white/20 font-semibold': room.roomId === roomId }"
+@click="switchRoom(room.roomId)"
+>
+<span x-text="room.name || room.roomId" class="truncate"></span>
+
+<button @click.stop="leaveRoom(room.roomId)"
+class="text-red-300 hover:text-red-400 text-xs font-bold px-2 py-0.5 rounded-full">
+×
+</button>
+</li>
+</template>
+</div>
+
+<div class="mt-4 pt-4 border-t border-white/20">
+<p class="text-xs font-semibold mb-2 text-purple-200">Create room</p>
+<input x-model="newRoomName" placeholder="Room name" class="w-full border border-white/30 bg-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-white/60 mb-2 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+
+<button @click="createRoom()" class="w-full bg-gradient-to-r from-indigo-400 to-purple-400 text-white text-xs font-medium py-2 rounded-lg hover:scale-[1.02] transition">
+Create
+</button>
+
+<p x-show="newRoomId" class="text-[11px] mt-2 text-white/70 break-all" x-text="'Room ID: ' + newRoomId"></p>
+</div>
+
+<div class="mt-5 p-3 bg-white/10 border border-white/20 rounded-xl">
+<h3 class="text-xs font-semibold mb-2">Members</h3>
+
+<ul class="members-list-scroll text-[11px] space-y-1 pr-1">
+<template x-for="member in roomMembers" :key="member.userId">
+<li class="flex items-center justify-between">
+<div>
+<span class="font-medium" x-text="member.displayName"></span>
+</div>
+<button @click.stop="kickUser(member.userId)"
+class="text-red-300 hover:text-red-500 text-xs font-bold px-2 py-0.5 rounded-full">
+×
+</button>
+</li>
+</template>
+</ul>
+</div>
+
+<div class="mt-4 space-y-2">
+
+<div>
+<input x-model="inviteUser" placeholder="Invite user" class="border border-white/30 bg-white/10 rounded-lg px-2.5 py-1.5 w-full text-xs text-white placeholder-white/60 mb-1 focus:outline-none focus:ring-2 focus:ring-purple-300">
+<button @click="inviteUserToRoom()" class="w-full bg-gradient-to-r from-purple-400 to-fuchsia-400 text-white text-xs font-medium py-2 rounded-lg hover:scale-[1.02] transition">
+Invite
+</button>
+</div>
+
+<div>
+<input x-model="joinRoomId" placeholder="Join by room ID" class="border border-white/30 bg-white/10 rounded-lg px-2.5 py-1.5 w-full text-xs text-white placeholder-white/60 mb-1 focus:outline-none focus:ring-2 focus:ring-amber-300">
+<button @click="joinRoom()" class="w-full bg-gradient-to-r from-amber-300 to-orange-400 text-slate-900 text-xs font-medium py-2 rounded-lg hover:scale-[1.02] transition">
+Join Room
+</button>
+</div>
+
+</div>
+
+</div>
+</template>

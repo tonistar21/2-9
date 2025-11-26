@@ -1,0 +1,27 @@
+html, body {
+height: 100%;
+}
+
+.app-shell {
+min-height: 85vh;
+margin: 24px;
+}
+
+#login-container > * {
+margin-left: auto;
+margin-right: auto;
+}
+
+.room-list-scroll {
+max-height: 60vh;
+overflow-y: auto;
+}
+
+.members-list-scroll {
+max-height: 30vh;
+overflow-y: auto;
+}
+
+.message-input {
+min-height: 80px;
+}

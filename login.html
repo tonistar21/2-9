@@ -1,0 +1,17 @@
+<template x-if="!accessToken">
+<div class="max-w-md w-full bg-white/20 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/20 px-8 py-8">
+<h2 class="text-3xl font-bold mb-1 bg-gradient-to-r from-indigo-300 to-purple-300 bg-clip-text text-transparent">Login</h2>
+<p class="text-xs text-slate-200 mb-4">Enter your Matrix credentials.</p>
+
+<div class="space-y-4">
+<input x-model="username" placeholder="@user:matrix.org" class="w-full border border-white/30 rounded-xl px-3 py-2 text-sm bg-white/10 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+<input x-model="password" type="password" placeholder="Password" class="w-full border border-white/30 rounded-xl px-3 py-2 text-sm bg-white/10 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+
+<button @click="login()" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-indigo-400 to-purple-400 text-white shadow-lg hover:scale-[1.02] active:scale-[0.98] transition">
+Sign in
+</button>
+
+<p x-text="error" class="text-xs text-red-300 mt-1 min-h-[1rem]"></p>
+</div>
+</div>
+</template>
